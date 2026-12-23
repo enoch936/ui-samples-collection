@@ -1,0 +1,1352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CINÉMA — Stories in Motion</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f7f3;
+  --white: #fff;
+  --ink: #181816;
+  --muted: #85847f;
+  --blue: #dce6ed;
+  --wine: #512e35;
+  --cream: #e9e2d7;
+  --serif: 'Playfair Display', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img, video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+::selection {
+  background: #a6b9ae;
+  color: white;
+}
+
+/* PRELOADER */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #171715;
+  color: white;
+  display: grid;
+  place-items: center;
+  transition: transform 1s cubic-bezier(.76,0,.24,1);
+}
+
+.preloader.done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.loader-title {
+  font-family: var(--serif);
+  font-size: clamp(50px, 10vw, 110px);
+  font-weight: 400;
+  letter-spacing: -5px;
+  animation: loaderReveal 1.1s ease both;
+}
+
+.loader-caption {
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-top: 15px;
+  color: #aaa;
+}
+
+@keyframes loaderReveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CUSTOM CURSOR */
+
+.cursor {
+  position: fixed;
+  z-index: 500;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: width .3s, height .3s;
+}
+
+.cursor.big {
+  width: 55px;
+  height: 55px;
+}
+
+@media (pointer:coarse) {
+  .cursor { display: none; }
+}
+
+/* NAV */
+
+.nav {
+  position: fixed;
+  z-index: 100;
+  top: 18px;
+  left: 4%;
+  width: 92%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 25px;
+  border-radius: 50px;
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: background .4s, color .4s;
+}
+
+.nav.dark {
+  background: rgba(20,20,20,.65);
+  color: white;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: currentColor;
+  transition: width .35s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-right {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.menu {
+  display: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 23px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  padding: 130px 6% 70px;
+  text-align: center;
+  background: var(--paper);
+}
+
+.hero-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(75px, 13vw, 180px);
+  line-height: .85;
+  letter-spacing: -9px;
+  font-weight: 400;
+}
+
+.hero h1 em {
+  font-weight: 400;
+  color: #77776f;
+}
+
+.hero-description {
+  font-size: 12px;
+  line-height: 2;
+  max-width: 350px;
+  color: var(--muted);
+  margin: 35px auto;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-line {
+  width: 45px;
+  height: 1px;
+  background: #aaa;
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: black;
+  animation: lineMove 1.5s infinite;
+}
+
+@keyframes lineMove {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* VIDEO HERO */
+
+.video-section {
+  height: 100vh;
+  min-height: 600px;
+  background: #171715;
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+
+.video-section video {
+  position: absolute;
+  inset: 0;
+  opacity: .65;
+  transform: scale(1.12);
+  transition: transform 2s ease;
+}
+
+.video-section.visible video {
+  transform: scale(1);
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.1),
+    rgba(0,0,0,.55)
+  );
+}
+
+.video-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.video-content span {
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.video-content h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(55px, 10vw, 130px);
+  margin: 25px 0;
+  line-height: 1;
+}
+
+.play-button {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(15px);
+  color: white;
+  font-size: 20px;
+  transition: transform .4s, background .4s;
+}
+
+.play-button:hover {
+  transform: scale(1.15);
+  background: rgba(255,255,255,.3);
+}
+
+/* INTRO */
+
+.intro {
+  padding: 160px 10%;
+  text-align: center;
+  background: var(--cream);
+}
+
+.kicker {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.intro h2 {
+  font-family: var(--serif);
+  font-size: clamp(42px, 7vw, 90px);
+  line-height: 1.2;
+  font-weight: 400;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.intro h2 em {
+  color: #8a7564;
+}
+
+.intro p {
+  color: #79766f;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 400px;
+  margin: 35px auto 0;
+}
+
+/* FEATURED FILM */
+
+.feature {
+  padding: 130px 8%;
+  background: white;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 65px;
+}
+
+.section-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: 400;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 8%;
+  align-items: center;
+}
+
+.grow-image {
+  height: 650px;
+  overflow: hidden;
+  clip-path: inset(10% 8%);
+  transition: clip-path 1.4s cubic-bezier(.2,.7,.2,1);
+}
+
+.grow-image.visible {
+  clip-path: inset(0);
+}
+
+.grow-image img {
+  transform: scale(1.2);
+  transition: transform 1.5s;
+}
+
+.grow-image.visible img {
+  transform: scale(1);
+}
+
+.feature-text .number {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.feature-text h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(43px, 6vw, 76px);
+  line-height: 1.05;
+  margin: 30px 0;
+}
+
+.feature-text p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  max-width: 360px;
+  margin-bottom: 30px;
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #aaa;
+  transition: gap .4s;
+}
+
+.text-link:hover {
+  gap: 32px;
+}
+
+/* IMAGE SCALE STORY */
+
+.scale-story {
+  min-height: 100vh;
+  background: var(--blue);
+  padding: 110px 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.scale-story h2 {
+  font-family: var(--serif);
+  font-size: clamp(50px, 8vw, 100px);
+  font-weight: 400;
+  margin-bottom: 55px;
+}
+
+.scale-frame {
+  width: 65%;
+  height: 530px;
+  overflow: hidden;
+  transition: width 1.3s cubic-bezier(.2,.7,.2,1);
+}
+
+.scale-frame.visible {
+  width: 92%;
+}
+
+.scale-frame img {
+  transform: scale(1.3);
+  transition: transform 1.7s;
+}
+
+.scale-frame.visible img {
+  transform: scale(1);
+}
+
+.scale-caption {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+/* FILM COLLECTION */
+
+.collection {
+  padding: 140px 8%;
+  background: var(--paper);
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px 7%;
+}
+
+.film {
+  cursor: pointer;
+}
+
+.film:nth-child(even) {
+  margin-top: 130px;
+}
+
+.film-image {
+  height: 500px;
+  overflow: hidden;
+  position: relative;
+}
+
+.film-image img {
+  transition: transform 1.1s cubic-bezier(.2,.7,.2,1);
+}
+
+.film:hover .film-image img {
+  transform: scale(1.09);
+}
+
+.film-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.film h3 {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+  margin-top: 14px;
+  transition: transform .4s;
+}
+
+.film:hover h3 {
+  transform: translateX(8px);
+}
+
+/* BURGUNDY CINEMA SECTION */
+
+.cinema {
+  background: var(--wine);
+  color: white;
+  padding: 140px 0;
+  overflow: hidden;
+}
+
+.cinema-heading {
+  text-align: center;
+  padding: 0 8%;
+}
+
+.cinema-heading h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(50px, 8vw, 100px);
+}
+
+.cinema-heading p {
+  font-size: 12px;
+  color: #d0bfc0;
+  margin: 25px 0 70px;
+}
+
+.horizontal-track {
+  display: flex;
+  gap: 30px;
+  padding: 0 8%;
+  width: max-content;
+  transform: translateX(0);
+  transition: transform .1s linear;
+}
+
+.track-image {
+  width: 420px;
+  height: 530px;
+  overflow: hidden;
+}
+
+.track-image img {
+  transition: transform 1s;
+}
+
+.track-image:hover img {
+  transform: scale(1.07);
+}
+
+/* DIRECTOR STORY */
+
+.director {
+  padding: 140px 8%;
+  background: var(--paper);
+}
+
+.director-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 9%;
+  align-items: center;
+}
+
+.director-image {
+  height: 650px;
+  overflow: hidden;
+}
+
+.director-image img {
+  transition: transform 1.5s;
+}
+
+.director-image:hover img {
+  transform: scale(1.06);
+}
+
+.director-content h2 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 25px 0;
+}
+
+.director-content p {
+  max-width: 400px;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 13px;
+}
+
+/* FINAL SCENE */
+
+.final-scene {
+  height: 90vh;
+  min-height: 550px;
+  position: relative;
+  overflow: hidden;
+  background: #171715;
+  color: white;
+}
+
+.final-scene img {
+  opacity: .6;
+  transform: scale(1.15);
+  transition: transform 2s;
+}
+
+.final-scene.visible img {
+  transform: scale(1);
+}
+
+.final-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+.final-content h2 {
+  font-family: var(--serif);
+  font-size: clamp(60px, 10vw, 125px);
+  font-weight: 400;
+}
+
+.final-content p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #171715;
+  color: white;
+  padding: 90px 8% 35px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 100px;
+}
+
+.footer-top h2 {
+  font-family: var(--serif);
+  font-size: clamp(60px, 10vw, 120px);
+  font-weight: 400;
+}
+
+.footer-top p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #aaa;
+}
+
+/* MOTION SYSTEM */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s, transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: 1s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity .7s, transform .7s;
+}
+
+.word.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .cursor { display: none; }
+
+  .nav {
+    top: 10px;
+    left: 3%;
+    width: 94%;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 30px;
+    border-radius: 20px;
+    background: white;
+    color: black;
+  }
+
+  .nav.dark .nav-links {
+    background: #222;
+    color: white;
+  }
+
+  .nav-links.active { display: flex; }
+  .menu { display: block; }
+
+  .nav-right { display: none; }
+
+  .hero h1 {
+    letter-spacing: -4px;
+  }
+
+  .hero-bottom {
+    font-size: 7px;
+  }
+
+  .video-section {
+    height: 80vh;
+    min-height: 500px;
+  }
+
+  .intro, .feature, .collection, .director {
+    padding: 90px 6%;
+  }
+
+  .feature-grid, .director-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .grow-image, .director-image {
+    height: 450px;
+  }
+
+  .scale-story {
+    padding: 90px 5%;
+  }
+
+  .scale-frame {
+    width: 90%;
+    height: 390px;
+  }
+
+  .scale-frame.visible { width: 100%; }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .film:nth-child(even) { margin-top: 0; }
+  .film-image { height: 440px; }
+
+  .track-image {
+    width: 280px;
+    height: 380px;
+  }
+
+  .cinema { padding: 100px 0; }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 30px;
+    padding-bottom: 60px;
+  }
+
+  .footer-bottom {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal, .reveal-left, .word {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="preloader" id="preloader">
+  <div>
+    <div class="loader-title">CINÉMA.</div>
+    <div class="loader-caption">STORIES IN MOTION</div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <a class="logo" href="#">CINÉMA.</a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#films">FILMS</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#directors">DIRECTORS</a>
+    <a href="#about">ABOUT</a>
+  </div>
+
+  <span class="nav-right">AN EDITORIAL FILM JOURNAL ↗</span>
+
+  <button class="menu" id="menu" aria-label="Toggle menu"
+    aria-expanded="false">☰</button>
+</nav>
+
+<!-- OPENING -->
+<section class="hero" id="about">
+
+  <div class="hero-label reveal">
+    AN INDEPENDENT FILM & CULTURE JOURNAL
+  </div>
+
+  <h1 id="heroTitle">
+    Stories<br>
+    <em>in motion.</em>
+  </h1>
+
+  <p class="hero-description reveal">
+    A world of extraordinary images, unforgettable
+    stories and the art of seeing cinema differently.
+  </p>
+
+  <div class="hero-bottom">
+    <span>EDITION 001 — 2026</span>
+    <div class="scroll-indicator">
+      SCROLL TO EXPLORE
+      <div class="scroll-line"></div>
+    </div>
+    <span>01 / 07</span>
+  </div>
+
+</section>
+
+<!-- VIDEO EXPERIENCE -->
+<section class="video-section reveal" id="films">
+
+  <video autoplay muted loop playsinline
+    poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1800">
+    <source src="https://media.w3.org/2010/05/sintel/trailer_hd.mp4"
+      type="video/mp4">
+  </video>
+
+  <div class="video-overlay"></div>
+
+  <div class="video-content">
+    <span>THE OPENING SCENE</span>
+
+    <h2>Feel every frame.</h2>
+
+    <button class="play-button" id="playButton"
+      aria-label="Play or pause cinematic video">Ⅱ</button>
+  </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro">
+  <div class="kicker reveal">THE CINEMATIC PHILOSOPHY</div>
+
+  <h2 class="reveal">
+    Every frame tells a story.
+    Every story creates
+    <em>a different world.</em>
+  </h2>
+
+  <p class="reveal">
+    We explore the directors, films, photography
+    and creative ideas that make cinema timeless.
+  </p>
+</section>
+
+<!-- FEATURED FILM -->
+<section class="feature">
+
+  <div class="section-heading reveal">
+    <h2>Featured film.</h2>
+    <span>01 — THE EDITOR'S SELECTION</span>
+  </div>
+
+  <div class="feature-grid">
+
+    <div class="grow-image reveal">
+      <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400"
+        alt="Cinematic night landscape">
+    </div>
+
+    <div class="feature-text reveal">
+      <span class="number">FEATURE 001 / CINEMATOGRAPHY</span>
+
+      <h3>Between light and darkness.</h3>
+
+      <p>
+        The most unforgettable cinema is often found
+        in the smallest details. The light, the silence,
+        the atmosphere and the emotion between scenes.
+      </p>
+
+      <a href="#collection" class="text-link">
+        EXPLORE THE FILM ↗
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SCALE TRANSITION -->
+<section class="scale-story">
+
+  <div class="kicker reveal">A WORLD WITHOUT LIMITS</div>
+
+  <h2 class="reveal">Beyond the screen.</h2>
+
+  <div class="scale-frame reveal">
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800"
+      alt="Cinematic mountain landscape">
+  </div>
+
+  <div class="scale-caption reveal">
+    THE ART OF VISUAL STORYTELLING
+  </div>
+
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+
+  <div class="section-heading reveal">
+    <h2>The collection.</h2>
+    <span>02 — SELECTED VISUAL STORIES</span>
+  </div>
+
+  <div class="collection-grid">
+
+    <article class="film reveal">
+      <div class="film-image">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1100"
+          alt="Beautiful cinematic landscape">
+      </div>
+      <div class="film-meta">
+        <span>01 / DRAMA</span>
+        <span>2026</span>
+      </div>
+      <h3>Into the unknown.</h3>
+    </article>
+
+    <article class="film reveal">
+      <div class="film-image">
+        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1100"
+          alt="Nighttime cinematic photography">
+      </div>
+      <div class="film-meta">
+        <span>02 / VISUAL ART</span>
+        <span>2026</span>
+      </div>
+      <h3>Midnight memories.</h3>
+    </article>
+
+    <article class="film reveal">
+      <div class="film-image">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1100"
+          alt="Morning cinematic landscape">
+      </div>
+      <div class="film-meta">
+        <span>03 / DOCUMENTARY</span>
+        <span>2026</span>
+      </div>
+      <h3>The quiet morning.</h3>
+    </article>
+
+    <article class="film reveal">
+      <div class="film-image">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1100"
+          alt="Ocean cinematic photography">
+      </div>
+      <div class="film-meta">
+        <span>04 / CINEMATOGRAPHY</span>
+        <span>2026</span>
+      </div>
+      <h3>Beyond the horizon.</h3>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- HORIZONTAL STORYTELLING -->
+<section class="cinema" id="cinema">
+
+  <div class="cinema-heading reveal">
+    <div class="kicker" style="color:#d0bfc0">
+      A VISUAL JOURNEY
+    </div>
+
+    <h2>Different worlds.<br>One screen.</h2>
+
+    <p>Move through a collection of cinematic moments.</p>
+  </div>
+
+  <div class="horizontal-track" id="track">
+
+    <div class="track-image">
+      <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900"
+        alt="Cinematic nature">
+    </div>
+
+    <div class="track-image">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
+        alt="Cinematic mountains">
+    </div>
+
+    <div class="track-image">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
+        alt="Film landscape">
+    </div>
+
+    <div class="track-image">
+      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900"
+        alt="Ocean film still">
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DIRECTOR -->
+<section class="director" id="directors">
+
+  <div class="director-grid">
+
+    <div class="director-image reveal">
+      <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200"
+        alt="Cinema projector and film atmosphere">
+    </div>
+
+    <div class="director-content reveal">
+      <div class="kicker">BEHIND THE CAMERA</div>
+
+      <h2>Vision creates emotion.</h2>
+
+      <p>
+        Every great cinematic experience starts
+        with a creative vision. Discover the art
+        of direction, storytelling, composition
+        and the people behind unforgettable films.
+      </p>
+
+      <br>
+
+      <a href="#contact" class="text-link">
+        DISCOVER MORE ↗
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FINAL -->
+<section class="final-scene reveal">
+
+  <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1800"
+    alt="Cinematic final landscape">
+
+  <div class="final-content">
+    <div class="kicker" style="color:white">
+      EVERY ENDING IS A BEGINNING
+    </div>
+
+    <h2>See you in the next scene.</h2>
+
+    <p>THE STORY NEVER STOPS.</p>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+
+  <div class="footer-top">
+    <div>
+      <div class="kicker" style="color:#aaa">
+        AN EDITORIAL CINEMA EXPERIENCE
+      </div>
+      <h2>CINÉMA.</h2>
+    </div>
+
+    <p>
+      Films. Directors. Stories.<br>
+      The beauty of moving images.<br>
+      Made for those who see differently.
+    </p>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 CINÉMA.</span>
+    <span>INSTAGRAM · CONTACT · ABOUT</span>
+    <a href="#">BACK TO TOP ↑</a>
+  </div>
+
+</footer>
+
+<script>
+
+// PRELOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader')
+      .classList.add('done');
+  }, 1200);
+});
+
+// MOBILE NAVIGATION
+const menu = document.getElementById('menu');
+const navLinks = document.getElementById('navLinks');
+
+menu.addEventListener('click', () => {
+  const opened = navLinks.classList.toggle('active');
+  menu.textContent = opened ? '×' : '☰';
+  menu.setAttribute('aria-expanded', opened);
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menu.textContent = '☰';
+    menu.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.13
+});
+
+document.querySelectorAll('.reveal, .grow-image, .scale-frame')
+  .forEach(el => observer.observe(el));
+
+// DARK/LIGHT NAVIGATION
+const nav = document.getElementById('nav');
+
+const darkSections = document.querySelectorAll(
+  '.video-section, .cinema, .final-scene, footer'
+);
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      nav.classList.toggle(
+        'dark',
+        entry.target.matches('.video-section, .cinema, .final-scene, footer')
+      );
+    }
+  });
+}, { threshold: 0.4 });
+
+darkSections.forEach(section => navObserver.observe(section));
+
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+
+if (window.matchMedia('(pointer:fine)').matches) {
+  window.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  document.querySelectorAll('a, button, .film').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+}
+
+// VIDEO PLAY/PAUSE
+const video = document.querySelector('.video-section video');
+const playButton = document.getElementById('playButton');
+
+playButton.addEventListener('click', async () => {
+  if (video.paused) {
+    try {
+      await video.play();
+      playButton.textContent = 'Ⅱ';
+    } catch (error) {
+      playButton.textContent = '▶';
+    }
+  } else {
+    video.pause();
+    playButton.textContent = '▶';
+  }
+});
+
+// PARALLAX HERO
+const heroImage = document.querySelector('.video-section video');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+
+  if (y < window.innerHeight * 2) {
+    heroImage.style.transform =
+      `scale(1.12) translateY(${y * .025}px)`;
+  }
+}, { passive: true });
+
+// HORIZONTAL GALLERY SCROLL
+const track = document.getElementById('track');
+const cinema = document.querySelector('.cinema');
+
+window.addEventListener('scroll', () => {
+  if (window.innerWidth > 800) {
+    const rect = cinema.getBoundingClientRect();
+    const progress = Math.max(
+      0,
+      Math.min(1, -rect.top / (cinema.offsetHeight - innerHeight))
+    );
+
+    const distance = track.scrollWidth - innerWidth;
+    track.style.transform =
+      `translateX(${-progress * distance * .65}px)`;
+  }
+}, { passive: true });
+
+</script>
+
+</body>
+</html>

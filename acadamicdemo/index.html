@@ -1,0 +1,1482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia — School Management</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #191c24;
+  --muted: #858b98;
+  --line: #edf0f3;
+  --primary: #4d67d8;
+  --primary-light: #edf0ff;
+  --green: #219b70;
+  --green-light: #eaf8f1;
+  --orange: #e89b42;
+  --orange-light: #fff5e9;
+  --red: #e46c70;
+  --red-light: #fff0f0;
+  --radius: 18px;
+  --font: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+
+.app { min-height: 100vh; }
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 250px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: white;
+  border-right: 1px solid var(--line);
+  padding: 26px 17px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: transform .35s;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px 30px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--primary);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -1px;
+}
+
+.brand-name span { color: var(--primary); }
+
+.school-selector {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.school-avatar {
+  width: 35px;
+  height: 35px;
+  background: #f0edff;
+  color: #6954bb;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.school-selector strong { display: block; font-size: 11px; }
+.school-selector small { color: var(--muted); font-size: 10px; }
+
+.nav-label {
+  color: #a1a6b0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0 11px;
+  margin: 15px 0 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  color: #737987;
+  border-radius: 11px;
+  margin-bottom: 4px;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: #f6f7fb;
+  color: var(--primary);
+}
+
+.nav-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.nav-count {
+  margin-left: auto;
+  background: var(--red-light);
+  color: var(--red);
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #eee8df;
+  display: grid;
+  place-items: center;
+  color: #665344;
+  font-weight: 700;
+}
+
+.user-profile strong { font-size: 11px; display: block; }
+.user-profile small { font-size: 10px; color: var(--muted); }
+
+/* MAIN */
+
+.main {
+  margin-left: 250px;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 80px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-title h1 {
+  font-family: Manrope, sans-serif;
+  font-size: 19px;
+  letter-spacing: -.6px;
+}
+
+.page-title p { color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.search {
+  position: relative;
+}
+
+.search input {
+  width: 220px;
+  border: 1px solid var(--line);
+  background: #fafbfc;
+  border-radius: 10px;
+  padding: 11px 13px 11px 35px;
+  outline: none;
+  font-size: 11px;
+}
+
+.search input:focus { border-color: var(--primary); }
+.search span { position: absolute; left: 12px; top: 10px; color: var(--muted); }
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  position: relative;
+  font-size: 15px;
+}
+
+.notification-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  top: 8px;
+  right: 8px;
+  border: 1px solid white;
+}
+
+.menu-toggle { display: none; }
+
+/* CONTENT */
+
+.content { padding: 30px 38px 60px; max-width: 1600px; margin: auto; }
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 27px;
+}
+
+.welcome h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+
+.welcome p { color: var(--muted); margin-top: 7px; }
+
+.primary-btn {
+  background: var(--primary);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  padding: 12px 17px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(77,103,216,.18);
+  transition: .25s;
+}
+
+.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(77,103,216,.25); }
+
+/* KPI */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 21px;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 35px rgba(24,32,56,.045);
+}
+
+.stat-top { display: flex; justify-content: space-between; align-items: center; }
+
+.stat-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.blue { background: var(--primary-light); }
+.green { background: var(--green-light); }
+.orange { background: var(--orange-light); }
+.red { background: var(--red-light); }
+
+.stat-label { color: var(--muted); font-size: 11px; }
+.stat-value {
+  font-family: Manrope, sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  margin: 18px 0 9px;
+  letter-spacing: -1px;
+}
+
+.stat-footer { color: var(--muted); font-size: 10px; }
+.positive { color: var(--green); font-weight: 700; }
+
+/* GRID */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 17px;
+  margin-bottom: 18px;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.card-heading h3 { font-size: 13px; font-weight: 700; }
+.card-heading p { color: var(--muted); font-size: 10px; margin-top: 5px; }
+
+select, .select {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 10px;
+  color: #606777;
+  outline: none;
+}
+
+.chart-wrap { height: 250px; position: relative; }
+
+/* ATTENDANCE */
+
+.attendance-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.attendance-total strong { font-size: 30px; font-family: Manrope; }
+.attendance-total small { color: var(--muted); }
+
+.attendance-bar {
+  display: flex;
+  height: 11px;
+  border-radius: 20px;
+  overflow: hidden;
+  gap: 3px;
+  margin-bottom: 22px;
+}
+
+.attendance-bar span { border-radius: 20px; }
+.present { background: var(--green); }
+.absent { background: var(--red); }
+.late { background: var(--orange); }
+
+.legend { display: grid; gap: 14px; }
+.legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+.legend-name { display: flex; align-items: center; gap: 9px; color: #626a77; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.legend-item strong { font-size: 11px; }
+
+/* TABLE */
+
+.table-card { margin-bottom: 18px; }
+
+.table-scroll { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+}
+
+th {
+  padding: 13px 12px;
+  color: #9aa0aa;
+  font-size: 9px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+
+td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #f1f2f4;
+  font-size: 11px;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+.student {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #f0efff;
+  color: #6357b4;
+  font-weight: 700;
+}
+
+.student strong { display: block; font-size: 11px; }
+.student small { color: var(--muted); font-size: 9px; }
+
+.status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.status.active { color: var(--green); background: var(--green-light); }
+.status.pending { color: var(--orange); background: var(--orange-light); }
+.status.inactive { color: var(--red); background: var(--red-light); }
+
+.text-button {
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* LOWER GRID */
+
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 17px;
+}
+
+.schedule-item {
+  display: flex;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.schedule-item:last-child { border: 0; }
+
+.time {
+  width: 70px;
+  font-size: 10px;
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+.schedule-detail {
+  border-left: 3px solid var(--primary);
+  padding-left: 12px;
+}
+
+.schedule-detail strong { display: block; font-size: 11px; }
+.schedule-detail small { display: block; color: var(--muted); margin-top: 5px; font-size: 10px; }
+
+.activity {
+  display: flex;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.activity:last-child { border: 0; }
+
+.activity-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary-light);
+  display: grid;
+  place-items: center;
+}
+
+.activity p { font-size: 10px; line-height: 1.7; }
+.activity small { color: var(--muted); font-size: 9px; }
+
+/* MODULE VIEWS */
+
+.module-view { display: none; animation: enter .45s ease; }
+.module-view.active { display: block; }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.module-intro { margin-bottom: 24px; }
+.module-intro h2 { font-family: Manrope; font-size: 24px; letter-spacing: -1px; }
+.module-intro p { color: var(--muted); margin-top: 7px; }
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.toolbar input {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 9px;
+  padding: 11px 13px;
+  outline: none;
+  width: min(300px, 100%);
+  font-size: 11px;
+}
+
+.empty { text-align: center; padding: 30px; color: var(--muted); }
+
+/* MODAL */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,20,35,.35);
+  backdrop-filter: blur(5px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.overlay.show { display: flex; }
+
+.modal {
+  width: min(440px, 100%);
+  background: white;
+  border-radius: 20px;
+  padding: 27px;
+  box-shadow: 0 30px 100px rgba(0,0,0,.15);
+  animation: enter .3s ease;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.modal-head h3 { font-family: Manrope; font-size: 19px; }
+.close { border: none; background: #f5f6f8; border-radius: 8px; width: 30px; height: 30px; }
+
+.form-field { margin-bottom: 15px; }
+.form-field label { display: block; font-size: 10px; color: #707887; margin-bottom: 7px; }
+.form-field input, .form-field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  font-size: 11px;
+}
+.form-field input:focus { border-color: var(--primary); }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+.secondary-btn {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-size: 11px;
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #1d2532;
+  color: white;
+  border-radius: 11px;
+  padding: 14px 20px;
+  z-index: 300;
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+  transition: .3s;
+  box-shadow: 0 10px 30px #0002;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 760px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: 20px 0 50px #0002; }
+  .main { margin-left: 0; }
+  .topbar { padding: 0 17px; }
+  .content { padding: 22px 16px 45px; }
+  .search { display: none; }
+  .menu-toggle { display: block; }
+  .welcome { align-items: flex-start; gap: 15px; }
+  .welcome h2 { font-size: 19px; }
+  .stats { gap: 10px; }
+  .card { padding: 15px; }
+  .stat-value { font-size: 24px; }
+  .lower-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">A</div>
+    <div class="brand-name">academia<span>.</span></div>
+  </div>
+
+  <div class="school-selector">
+    <div class="school-avatar">AS</div>
+    <div>
+      <strong>Academia School</strong>
+      <small>Academic Year 2026/27</small>
+    </div>
+  </div>
+
+  <div class="nav-label">WORKSPACE</div>
+
+  <div class="nav-item active" data-view="overview">
+    <span class="nav-icon">◫</span> Overview
+  </div>
+  <div class="nav-item" data-view="students">
+    <span class="nav-icon">♙</span> Students
+  </div>
+  <div class="nav-item" data-view="teachers">
+    <span class="nav-icon">♧</span> Teachers
+  </div>
+  <div class="nav-item" data-view="classes">
+    <span class="nav-icon">▤</span> Classes
+  </div>
+
+  <div class="nav-label">ACADEMICS</div>
+
+  <div class="nav-item" data-view="attendance">
+    <span class="nav-icon">◷</span> Attendance
+  </div>
+  <div class="nav-item" data-view="exams">
+    <span class="nav-icon">✎</span> Exams & Results
+  </div>
+  <div class="nav-item" data-view="timetable">
+    <span class="nav-icon">▦</span> Timetable
+  </div>
+
+  <div class="nav-label">ADMINISTRATION</div>
+
+  <div class="nav-item" data-view="finance">
+    <span class="nav-icon">◇</span> Finance
+    <span class="nav-count">12</span>
+  </div>
+  <div class="nav-item" data-view="settings">
+    <span class="nav-icon">⚙</span> Settings
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="user-profile">
+      <div class="avatar">AD</div>
+      <div>
+        <strong>Admin Director</strong>
+        <small>Super Administrator</small>
+      </div>
+    </div>
+  </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:13px">
+      <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
+      <div class="page-title">
+        <h1 id="pageTitle">Overview</h1>
+        <p>School administration / <span id="breadcrumb">Dashboard</span></p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="search">
+        <span>⌕</span>
+        <input id="globalSearch" placeholder="Search students, teachers...">
+      </div>
+      <button class="icon-btn" id="notifications">♧<span class="notification-dot"></span></button>
+      <div class="avatar">AD</div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <section class="module-view active" id="overview">
+
+      <div class="welcome">
+        <div>
+          <h2>Good morning, Director 👋</h2>
+          <p>Here's what's happening at your school today.</p>
+        </div>
+        <button class="primary-btn" id="addStudentTop">＋ Add Student</button>
+      </div>
+
+      <div class="stats">
+
+        <div class="card">
+          <div class="stat-top">
+            <span class="stat-label">Total Students</span>
+            <span class="stat-icon blue">♙</span>
+          </div>
+          <div class="stat-value" id="studentCount">1,248</div>
+          <div class="stat-footer"><span class="positive">↑ 8.4%</span> vs last academic year</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-top">
+            <span class="stat-label">Total Teachers</span>
+            <span class="stat-icon green">♧</span>
+          </div>
+          <div class="stat-value">86</div>
+          <div class="stat-footer"><span class="positive">↑ 4.2%</span> vs last academic year</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-top">
+            <span class="stat-label">Attendance Rate</span>
+            <span class="stat-icon orange">◷</span>
+          </div>
+          <div class="stat-value">94.8%</div>
+          <div class="stat-footer"><span class="positive">↑ 2.1%</span> compared to yesterday</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-top">
+            <span class="stat-label">Fee Collection</span>
+            <span class="stat-icon red">◇</span>
+          </div>
+          <div class="stat-value">ETB 2.4M</div>
+          <div class="stat-footer"><span class="positive">↑ 12.6%</span> this academic year</div>
+        </div>
+
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="card">
+          <div class="card-heading">
+            <div>
+              <h3>Student Enrollment</h3>
+              <p>Enrollment overview across the academic year</p>
+            </div>
+            <select id="chartPeriod">
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="enrollmentChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-heading">
+            <div>
+              <h3>Today's Attendance</h3>
+              <p>Student attendance distribution</p>
+            </div>
+            <span class="status active">Live demo</span>
+          </div>
+
+          <div class="attendance-total">
+            <div>
+              <strong>94.8%</strong>
+              <br><small>1,183 of 1,248 students</small>
+            </div>
+            <span class="stat-icon green" style="width:48px;height:48px">✓</span>
+          </div>
+
+          <div class="attendance-bar">
+            <span class="present" style="width:94.8%"></span>
+            <span class="absent" style="width:3.2%"></span>
+            <span class="late" style="width:2%"></span>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-name"><i class="legend-dot present"></i>Present</span>
+              <strong>1,183 · 94.8%</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-name"><i class="legend-dot absent"></i>Absent</span>
+              <strong>40 · 3.2%</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-name"><i class="legend-dot late"></i>Late</span>
+              <strong>25 · 2.0%</strong>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card table-card">
+        <div class="card-heading">
+          <div>
+            <h3>Recent Student Enrollment</h3>
+            <p>Latest registered students</p>
+          </div>
+          <button class="text-button" data-goto="students">View all →</button>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Student ID</th>
+                <th>Class</th>
+                <th>Admission</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentStudents"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lower-grid">
+
+        <div class="card">
+          <div class="card-heading">
+            <div>
+              <h3>Today's Schedule</h3>
+              <p>Upcoming academic activities</p>
+            </div>
+            <span class="section-label">MONDAY</span>
+          </div>
+
+          <div class="schedule-item">
+            <div class="time">08:00 AM</div>
+            <div class="schedule-detail">
+              <strong>Mathematics — Grade 10A</strong>
+              <small>Room 204 · Mr. Daniel</small>
+            </div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="time">09:30 AM</div>
+            <div class="schedule-detail" style="border-color:var(--green)">
+              <strong>Physics — Grade 11B</strong>
+              <small>Laboratory 02 · Ms. Hana</small>
+            </div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="time">11:00 AM</div>
+            <div class="schedule-detail" style="border-color:var(--orange)">
+              <strong>English — Grade 9C</strong>
+              <small>Room 108 · Mr. Samuel</small>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card">
+          <div class="card-heading">
+            <div>
+              <h3>Recent Activities</h3>
+              <p>Latest school updates</p>
+            </div>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon">♙</div>
+            <div><p><strong>New student registered</strong><br>Abel Tesfaye · Grade 9A</p><small>10 minutes ago</small></div>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon">✓</div>
+            <div><p><strong>Attendance submitted</strong><br>Grade 10 · Section B</p><small>35 minutes ago</small></div>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon">◇</div>
+            <div><p><strong>Fee payment received</strong><br>ETB 3,500 · Student #1024</p><small>1 hour ago</small></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="module-view" id="students">
+
+      <div class="module-intro">
+        <h2>Student Management</h2>
+        <p>Manage student enrollment, records and academic information.</p>
+      </div>
+
+      <div class="toolbar">
+        <input id="studentSearch" placeholder="Search by name or student ID...">
+        <button class="primary-btn" id="addStudent">＋ Register Student</button>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-heading">
+          <div><h3>Student Directory</h3><p id="directoryCount">All registered students</p></div>
+          <span class="status active">Academic 2026/27</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>ID</th>
+                <th>Class</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TEACHERS -->
+    <section class="module-view" id="teachers">
+      <div class="module-intro">
+        <h2>Teacher Management</h2>
+        <p>Manage teaching staff and academic assignments.</p>
+      </div>
+
+      <div class="stats">
+        <div class="card"><div class="stat-label">Total Teachers</div><div class="stat-value">86</div><span class="positive">Active workforce</span></div>
+        <div class="card"><div class="stat-label">Male Teachers</div><div class="stat-value">48</div><span class="stat-footer">55.8% of staff</span></div>
+        <div class="card"><div class="stat-label">Female Teachers</div><div class="stat-value">38</div><span class="stat-footer">44.2% of staff</span></div>
+        <div class="card"><div class="stat-label">Departments</div><div class="stat-value">12</div><span class="stat-footer">Academic departments</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-heading"><h3>Teaching Staff</h3><span class="status active">86 Active</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Teacher</th><th>Department</th><th>Qualification</th><th>Classes</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Daniel Bekele</td><td>Mathematics</td><td>MSc Mathematics</td><td>5</td><td><span class="status active">Active</span></td></tr>
+              <tr><td>Hana Alemu</td><td>Physics</td><td>BSc Physics</td><td>4</td><td><span class="status active">Active</span></td></tr>
+              <tr><td>Samuel Girma</td><td>English</td><td>MA English</td><td>6</td><td><span class="status active">Active</span></td></tr>
+              <tr><td>Meron Tadesse</td><td>Biology</td><td>MSc Biology</td><td>3</td><td><span class="status active">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSES -->
+    <section class="module-view" id="classes">
+      <div class="module-intro">
+        <h2>Classes & Sections</h2>
+        <p>Organize grades, sections, classrooms and capacity.</p>
+      </div>
+      <div class="stats">
+        <div class="card"><div class="stat-label">Total Grades</div><div class="stat-value">12</div></div>
+        <div class="card"><div class="stat-label">Sections</div><div class="stat-value">36</div></div>
+        <div class="card"><div class="stat-label">Classrooms</div><div class="stat-value">42</div></div>
+        <div class="card"><div class="stat-label">Average Class Size</div><div class="stat-value">35</div></div>
+      </div>
+      <div class="card">
+        <div class="card-heading"><h3>Class Overview</h3></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Class</th><th>Class Teacher</th><th>Students</th><th>Capacity</th><th>Room</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Grade 9A</td><td>Daniel Bekele</td><td>36</td><td>40</td><td>101</td><td><span class="status active">Available</span></td></tr>
+              <tr><td>Grade 9B</td><td>Hana Alemu</td><td>38</td><td>40</td><td>102</td><td><span class="status active">Available</span></td></tr>
+              <tr><td>Grade 10A</td><td>Samuel Girma</td><td>40</td><td>40</td><td>201</td><td><span class="status pending">Full</span></td></tr>
+              <tr><td>Grade 10B</td><td>Meron Tadesse</td><td>32</td><td>40</td><td>202</td><td><span class="status active">Available</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="module-view" id="attendance">
+      <div class="module-intro">
+        <h2>Attendance Management</h2>
+        <p>Monitor attendance and identify absence patterns.</p>
+      </div>
+      <div class="stats">
+        <div class="card"><div class="stat-label">Present</div><div class="stat-value" style="color:var(--green)">1,183</div></div>
+        <div class="card"><div class="stat-label">Absent</div><div class="stat-value" style="color:var(--red)">40</div></div>
+        <div class="card"><div class="stat-label">Late</div><div class="stat-value" style="color:var(--orange)">25</div></div>
+        <div class="card"><div class="stat-label">Attendance Rate</div><div class="stat-value">94.8%</div></div>
+      </div>
+      <div class="card">
+        <div class="card-heading"><h3>Daily Attendance Register</h3><input type="date" id="attendanceDate" class="select"></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Student</th><th>Class</th><th>Attendance</th><th>Action</th></tr></thead>
+            <tbody id="attendanceTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAMS -->
+    <section class="module-view" id="exams">
+      <div class="module-intro">
+        <h2>Examinations & Results</h2>
+        <p>Academic assessment, grade distribution and performance.</p>
+      </div>
+      <div class="stats">
+        <div class="card"><div class="stat-label">Examinations</div><div class="stat-value">18</div></div>
+        <div class="card"><div class="stat-label">Average Score</div><div class="stat-value">76.4%</div></div>
+        <div class="card"><div class="stat-label">Pass Rate</div><div class="stat-value">89.2%</div></div>
+        <div class="card"><div class="stat-label">Top Performers</div><div class="stat-value">124</div></div>
+      </div>
+      <div class="card">
+        <div class="card-heading"><h3>Academic Results</h3></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Student</th><th>Class</th><th>Mathematics</th><th>English</th><th>Physics</th><th>Average</th><th>Grade</th></tr></thead>
+            <tbody>
+              <tr><td>Abel Tesfaye</td><td>10A</td><td>92</td><td>88</td><td>95</td><td>91.7%</td><td><span class="status active">A</span></td></tr>
+              <tr><td>Hana Bekele</td><td>10B</td><td>84</td><td>91</td><td>86</td><td>87.0%</td><td><span class="status active">A</span></td></tr>
+              <tr><td>Yonas Alemu</td><td>9A</td><td>68</td><td>72</td><td>65</td><td>68.3%</td><td><span class="status pending">C</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section class="module-view" id="timetable">
+      <div class="module-intro">
+        <h2>Academic Timetable</h2>
+        <p>Weekly lesson planning and classroom allocation.</p>
+      </div>
+      <div class="card">
+        <div class="card-heading"><h3>Grade 10A — Weekly Schedule</h3><span class="status active">2026/27</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead>
+            <tbody>
+              <tr><td>08:00</td><td>Mathematics</td><td>English</td><td>Physics</td><td>Biology</td><td>Mathematics</td></tr>
+              <tr><td>09:30</td><td>Physics</td><td>Biology</td><td>English</td><td>Mathematics</td><td>Chemistry</td></tr>
+              <tr><td>11:00</td><td>English</td><td>Mathematics</td><td>Chemistry</td><td>Physics</td><td>Biology</td></tr>
+              <tr><td>01:00</td><td>History</td><td>Geography</td><td>ICT</td><td>History</td><td>ICT</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCE -->
+    <section class="module-view" id="finance">
+      <div class="module-intro">
+        <h2>School Finance</h2>
+        <p>Tuition management, payments and financial monitoring.</p>
+      </div>
+      <div class="stats">
+        <div class="card"><div class="stat-label">Total Revenue</div><div class="stat-value">ETB 2.4M</div></div>
+        <div class="card"><div class="stat-label">Collected</div><div class="stat-value" style="color:var(--green)">ETB 1.9M</div></div>
+        <div class="card"><div class="stat-label">Outstanding</div><div class="stat-value" style="color:var(--orange)">ETB 500K</div></div>
+        <div class="card"><div class="stat-label">Payment Rate</div><div class="stat-value">79.2%</div></div>
+      </div>
+      <div class="card">
+        <div class="card-heading"><h3>Recent Payments</h3></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Receipt</th><th>Student</th><th>Payment Date</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>REC-1024</td><td>Abel Tesfaye</td><td>20 Nov 2026</td><td>ETB 3,500</td><td>Bank Transfer</td><td><span class="status active">Paid</span></td></tr>
+              <tr><td>REC-1023</td><td>Hana Bekele</td><td>19 Nov 2026</td><td>ETB 3,500</td><td>Cash</td><td><span class="status active">Paid</span></td></tr>
+              <tr><td>REC-1022</td><td>Yonas Alemu</td><td>18 Nov 2026</td><td>ETB 3,500</td><td>Mobile Money</td><td><span class="status pending">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="module-view" id="settings">
+      <div class="module-intro">
+        <h2>School Settings</h2>
+        <p>Configure institutional information and preferences.</p>
+      </div>
+      <div class="card" style="max-width:650px">
+        <div class="card-heading"><h3>Institutional Profile</h3></div>
+        <div class="form-field"><label>School Name</label><input value="Academia School"></div>
+        <div class="form-field"><label>Academic Year</label><input value="2026/2027"></div>
+        <div class="form-field"><label>Country</label><input value="Ethiopia"></div>
+        <div class="form-field"><label>Currency</label><select><option>ETB — Ethiopian Birr</option><option>USD — US Dollar</option></select></div>
+        <button class="primary-btn" id="saveSettings">Save Configuration</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+</div>
+
+<!-- STUDENT MODAL -->
+<div class="overlay" id="studentModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Register New Student</h3>
+      <button class="close" id="closeModal">✕</button>
+    </div>
+
+    <form id="studentForm">
+      <div class="form-field">
+        <label>Full Name</label>
+        <input id="newName" required placeholder="Enter full name">
+      </div>
+      <div class="form-field">
+        <label>Student ID</label>
+        <input id="newId" required placeholder="e.g. STU-1250">
+      </div>
+      <div class="form-field">
+        <label>Class</label>
+        <select id="newClass">
+          <option>Grade 9A</option>
+          <option>Grade 9B</option>
+          <option>Grade 10A</option>
+          <option>Grade 10B</option>
+          <option>Grade 11A</option>
+          <option>Grade 12A</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Gender</label>
+        <select id="newGender">
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Parent Phone</label>
+        <input id="newPhone" placeholder="+251 9...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+        <button type="submit" class="primary-btn">Register Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* DEMO DATA */
+
+let students = [
+ {name:'Abel Tesfaye',id:'STU-1248',cls:'Grade 9A',gender:'Male',phone:'0911223344',status:'Active'},
+ {name:'Hana Bekele',id:'STU-1247',cls:'Grade 10B',gender:'Female',phone:'0922334455',status:'Active'},
+ {name:'Yonas Alemu',id:'STU-1246',cls:'Grade 9A',gender:'Male',phone:'0933445566',status:'Active'},
+ {name:'Meron Tadesse',id:'STU-1245',cls:'Grade 11A',gender:'Female',phone:'0944556677',status:'Active'},
+ {name:'Samuel Girma',id:'STU-1244',cls:'Grade 10A',gender:'Male',phone:'0955667788',status:'Pending'},
+ {name:'Liya Daniel',id:'STU-1243',cls:'Grade 12A',gender:'Female',phone:'0966778899',status:'Active'}
+];
+
+const $ = id => document.getElementById(id);
+
+function initials(name) {
+ return name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+}
+
+function showToast(message) {
+ const toast = $('toast');
+ toast.textContent = message;
+ toast.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer = setTimeout(()=>toast.classList.remove('show'),2600);
+}
+
+function studentRow(s) {
+ return `<tr>
+ <td><div class="student">
+ <div class="student-avatar">${initials(s.name)}</div>
+ <div><strong>${escapeHTML(s.name)}</strong><small>Student</small></div>
+ </div></td>
+ <td>${escapeHTML(s.id)}</td>
+ <td>${escapeHTML(s.cls)}</td>
+ <td>${escapeHTML(s.gender)}</td>
+ <td>${escapeHTML(s.phone || '—')}</td>
+ <td><span class="status ${s.status==='Active'?'active':'pending'}">${escapeHTML(s.status)}</span></td>
+ <td><button class="text-button" data-profile="${escapeHTML(s.id)}">View</button></td>
+ </tr>`;
+}
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, char => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[char]);
+}
+
+function renderStudents(query='') {
+ const filtered = students.filter(s =>
+  (s.name+' '+s.id+' '+s.cls).toLowerCase().includes(query.toLowerCase())
+ );
+ $('studentTable').innerHTML = filtered.length
+  ? filtered.map(studentRow).join('')
+  : '<tr><td colspan="7" class="empty">No students found.</td></tr>';
+ $('directoryCount').textContent = `${filtered.length} students displayed`;
+}
+
+function renderRecent() {
+ $('recentStudents').innerHTML = students.slice(-4).reverse().map(s=>`
+ <tr>
+ <td><div class="student"><div class="student-avatar">${initials(s.name)}</div><strong>${escapeHTML(s.name)}</strong></div></td>
+ <td>${escapeHTML(s.id)}</td>
+ <td>${escapeHTML(s.cls)}</td>
+ <td>2026/27</td>
+ <td><span class="status ${s.status==='Active'?'active':'pending'}">${escapeHTML(s.status)}</span></td>
+ </tr>`).join('');
+}
+
+function updateCount() {
+ $('studentCount').textContent = students.length.toLocaleString();
+}
+
+function renderAttendance() {
+ const attendance = students.map((s,i)=>`
+ <tr>
+ <td><div class="student"><div class="student-avatar">${initials(s.name)}</div><strong>${escapeHTML(s.name)}</strong></div></td>
+ <td>${escapeHTML(s.cls)}</td>
+ <td><span class="status ${i%4===0?'pending':'active'}">${i%4===0?'Absent':'Present'}</span></td>
+ <td><button class="text-button" data-attendance="${escapeHTML(s.id)}">Change status</button></td>
+ </tr>`).join('');
+ $('attendanceTable').innerHTML = attendance;
+}
+
+/* NAVIGATION */
+
+function navigate(view) {
+ document.querySelectorAll('.module-view').forEach(el=>el.classList.remove('active'));
+ $(view).classList.add('active');
+
+ document.querySelectorAll('.nav-item').forEach(el=>{
+  el.classList.toggle('active',el.dataset.view===view);
+ });
+
+ const label = document.querySelector(`[data-view="${view}"]`);
+ $('pageTitle').textContent = label ? label.textContent.trim() : 'Overview';
+ $('breadcrumb').textContent = $('pageTitle').textContent;
+
+ $('sidebar').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.nav-item').forEach(item=>{
+ item.addEventListener('click',()=>navigate(item.dataset.view));
+});
+
+document.querySelectorAll('[data-goto]').forEach(btn=>{
+ btn.addEventListener('click',()=>navigate(btn.dataset.goto));
+});
+
+$('menuToggle').addEventListener('click',()=>{
+ $('sidebar').classList.toggle('open');
+});
+
+/* SEARCH */
+
+$('studentSearch').addEventListener('input',e=>renderStudents(e.target.value));
+
+$('globalSearch').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  navigate('students');
+  $('studentSearch').value=e.target.value;
+  renderStudents(e.target.value);
+ }
+});
+
+/* MODAL */
+
+function openModal() { $('studentModal').classList.add('show'); }
+function closeModal() { $('studentModal').classList.remove('show'); }
+
+$('addStudent').addEventListener('click',openModal);
+$('addStudentTop').addEventListener('click',openModal);
+$('closeModal').addEventListener('click',closeModal);
+$('cancelModal').addEventListener('click',closeModal);
+
+$('studentModal').addEventListener('click',e=>{
+ if(e.target===$('studentModal')) closeModal();
+});
+
+/* CREATE STUDENT */
+
+$('studentForm').addEventListener('submit',e=>{
+ e.preventDefault();
+
+ const id=$('newId').value.trim();
+
+ if(students.some(s=>s.id.toLowerCase()===id.toLowerCase())){
+  showToast('This student ID already exists.');
+  return;
+ }
+
+ const student={
+  name:$('newName').value.trim(),
+  id,
+  cls:$('newClass').value,
+  gender:$('newGender').value,
+  phone:$('newPhone').value.trim(),
+  status:'Active'
+ };
+
+ students.push(student);
+ renderStudents($('studentSearch').value);
+ renderRecent();
+ updateCount();
+ renderAttendance();
+
+ $('studentForm').reset();
+ closeModal();
+ showToast(`${student.name} registered successfully.`);
+ navigate('students');
+});
+
+/* STUDENT PROFILE */
+
+document.addEventListener('click',e=>{
+ const profile=e.target.closest('[data-profile]');
+ if(profile){
+  const student=students.find(s=>s.id===profile.dataset.profile);
+  if(student) showToast(`${student.name} · ${student.id} · ${student.cls}`);
+ }
+
+ const attendance=e.target.closest('[data-attendance]');
+ if(attendance){
+  showToast('Attendance status updated in this demo.');
+ }
+});
+
+/* CHART */
+
+let enrollmentChart;
+
+function createChart(period='monthly') {
+ const monthly = period==='monthly';
+
+ const labels=monthly
+  ? ['Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun']
+  : ['Q1','Q2','Q3','Q4'];
+
+ const values=monthly
+  ? [82,95,104,115,120,132,145,139,158,172]
+  : [281,339,416,469];
+
+ if(enrollmentChart) enrollmentChart.destroy();
+
+ enrollmentChart=new Chart($('enrollmentChart'),{
+  type:'line',
+  data:{
+   labels,
+   datasets:[{
+    label:'New enrollments',
+    data:values,
+    borderColor:'#4d67d8',
+    backgroundColor:'rgba(77,103,216,.09)',
+    borderWidth:2,
+    fill:true,
+    tension:.42,
+    pointRadius:3,
+    pointBackgroundColor:'#4d67d8'
+   }]
+  },
+  options:{
+   maintainAspectRatio:false,
+   responsive:true,
+   plugins:{legend:{display:false}},
+   scales:{
+    x:{grid:{display:false},ticks:{color:'#9299a7',font:{size:10}}},
+    y:{beginAtZero:true,grid:{color:'#f0f1f4'},ticks:{color:'#9299a7',font:{size:10}}}
+   }
+  }
+ });
+}
+
+$('chartPeriod').addEventListener('change',e=>createChart(e.target.value));
+
+/* OTHER INTERACTIONS */
+
+$('notifications').addEventListener('click',()=>showToast('You have 3 demo notifications.'));
+
+$('saveSettings').addEventListener('click',()=>showToast('Settings saved in this demo session.'));
+
+$('attendanceDate').value=new Date().toISOString().slice(0,10);
+
+/* INITIALIZE */
+
+renderStudents();
+renderRecent();
+renderAttendance();
+updateCount();
+createChart();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>ACADEMIA — A Better Way to Educate</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --white: #fff;
+  --black: #171916;
+  --gray: #858780;
+  --light: #f7f8f5;
+  --line: #e9ebe6;
+  --green: #526d55;
+  --serif: 'Playfair Display', serif;
+  --sans: 'DM Sans', sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+body.menu-open { overflow: hidden; }
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+::selection {
+  background: #dce8d8;
+  color: #263b28;
+}
+
+/* PROGRESS */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--green);
+  z-index: 1000;
+}
+
+/* NAVIGATION */
+
+.nav {
+  position: fixed;
+  top: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 1380px);
+  height: 68px;
+  padding: 0 25px;
+  border: 1px solid rgba(0,0,0,.07);
+  border-radius: 50px;
+  background: rgba(255,255,255,.76);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 200;
+  transition: .4s var(--ease);
+}
+
+.nav.scrolled {
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 8px 40px rgba(0,0,0,.055);
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 4px;
+  font-size: 17px;
+}
+
+.logo span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+  font-size: 11px;
+  color: #62665e;
+}
+
+.nav-links a { transition: color .3s; }
+.nav-links a:hover { color: var(--green); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-cta {
+  padding: 12px 21px;
+  border-radius: 40px;
+  background: var(--black);
+  color: white;
+  font-size: 10px;
+  transition: .3s;
+}
+
+.nav-cta:hover {
+  background: var(--green);
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  font-size: 22px;
+}
+
+/* GENERAL */
+
+.container {
+  width: min(1200px, 88%);
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--gray);
+}
+
+.section-number {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+
+.section-heading {
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.section-heading em { color: #92978b; }
+
+.body-copy {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--gray);
+}
+
+.outline-link {
+  display: inline-flex;
+  gap: 25px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #b8bdb3;
+  font-size: 11px;
+  letter-spacing: .7px;
+  transition: gap .3s;
+}
+
+.outline-link:hover { gap: 38px; }
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  padding: 175px 6% 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 42px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(65px, 12vw, 165px);
+  line-height: .92;
+  letter-spacing: -7px;
+}
+
+.hero h1 em {
+  color: #8a9184;
+  font-weight: 400;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-top: 48px;
+}
+
+.hero-bottom p {
+  max-width: 360px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--gray);
+}
+
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 50px;
+  height: 1px;
+  background: #aaa;
+  animation: lineMove 1.8s infinite;
+  transform-origin: left;
+}
+
+@keyframes lineMove {
+  0%,100% { transform: scaleX(.25); }
+  50% { transform: scaleX(1); }
+}
+
+/* CINEMATIC HERO IMAGE */
+
+.hero-visual {
+  position: relative;
+  height: 82vh;
+  min-height: 500px;
+  overflow: hidden;
+  background: #e8e9e3;
+}
+
+.hero-visual img {
+  transform: scale(1.13);
+  will-change: transform;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg,rgba(0,0,0,.35),transparent 45%);
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 35px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  padding: 180px 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+}
+
+.intro-content { max-width: 850px; }
+
+.intro-content p {
+  margin-top: 35px;
+  max-width: 400px;
+}
+
+/* STORY */
+
+.story-section {
+  padding: 100px 0 170px;
+}
+
+.story-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 75px;
+}
+
+.story-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(50px, 8vw, 105px);
+  font-weight: 400;
+  letter-spacing: -3px;
+}
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 9%;
+  align-items: start;
+}
+
+.story-visual {
+  position: sticky;
+  top: 110px;
+  height: 640px;
+  overflow: hidden;
+  background: #efefec;
+}
+
+.story-visual img {
+  transition: transform 1.2s var(--ease);
+}
+
+.story-content {
+  padding: 20px 0;
+}
+
+.story-item {
+  min-height: 340px;
+  padding: 30px 0 80px;
+  border-bottom: 1px solid var(--line);
+  opacity: .35;
+  transition: opacity .6s;
+}
+
+.story-item:last-child { border-bottom: 0; }
+
+.story-item.active { opacity: 1; }
+
+.story-item .number {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.story-item h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(35px, 4vw, 55px);
+  line-height: 1.2;
+  margin: 25px 0;
+}
+
+.story-item p {
+  max-width: 350px;
+  font-size: 12px;
+  line-height: 2;
+  color: var(--gray);
+}
+
+/* CHALLENGE */
+
+.challenge {
+  padding: 150px 0;
+  background: #f7f8f5;
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.challenge-image {
+  height: 620px;
+  overflow: hidden;
+}
+
+.challenge-image img {
+  transition: transform 1.3s var(--ease);
+}
+
+.challenge-image:hover img { transform: scale(1.06); }
+
+.challenge-content p {
+  max-width: 400px;
+  margin: 30px 0;
+}
+
+.challenge-list {
+  list-style: none;
+  margin-top: 35px;
+}
+
+.challenge-list li {
+  padding: 17px 0;
+  border-bottom: 1px solid #e1e4de;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #62665e;
+}
+
+/* SOLUTION */
+
+.solution {
+  padding: 170px 0;
+}
+
+.solution-heading {
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+}
+
+.solution-heading p {
+  max-width: 420px;
+  margin: 25px auto 0;
+}
+
+.solution-image {
+  height: 650px;
+  margin-top: 80px;
+  position: relative;
+  overflow: hidden;
+  background: #edf0e9;
+}
+
+.solution-image img {
+  transform: scale(1.08);
+  will-change: transform;
+}
+
+.solution-glass {
+  position: absolute;
+  bottom: 35px;
+  left: 35px;
+  width: min(390px, calc(100% - 70px));
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(255,255,255,.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 18px;
+  padding: 27px;
+  box-shadow: 0 15px 50px #0001;
+}
+
+.solution-glass small {
+  color: var(--green);
+  letter-spacing: 2px;
+  font-size: 9px;
+}
+
+.solution-glass h3 {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.solution-glass p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #747970;
+}
+
+/* ECOSYSTEM */
+
+.ecosystem {
+  padding: 140px 0;
+  background: #f8f9f6;
+}
+
+.ecosystem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 65px;
+}
+
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.ecosystem-card {
+  background: white;
+  overflow: hidden;
+  border: 1px solid #eeefeb;
+  transition: transform .5s var(--ease), box-shadow .5s;
+}
+
+.ecosystem-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px #0000000b;
+}
+
+.ecosystem-card img {
+  height: 270px;
+  transition: transform 1s var(--ease);
+}
+
+.ecosystem-card:hover img { transform: scale(1.06); }
+
+.ecosystem-info { padding: 22px; }
+
+.ecosystem-info span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+
+.ecosystem-info h3 {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.ecosystem-info p {
+  color: var(--gray);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* FEATURES */
+
+.features { padding: 160px 0; }
+
+.features-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+  transition: padding .4s var(--ease);
+}
+
+.feature-row:hover { padding-left: 15px; }
+
+.feature-row .index {
+  font-size: 11px;
+  color: var(--green);
+}
+
+.feature-row h3 {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.feature-row p {
+  color: var(--gray);
+  font-size: 11px;
+  line-height: 1.9;
+  max-width: 380px;
+}
+
+/* IMAGE BREAK */
+
+.image-break {
+  height: 80vh;
+  min-height: 480px;
+  overflow: hidden;
+  position: relative;
+  background: #ddd;
+}
+
+.image-break img {
+  transform: scale(1.15);
+  will-change: transform;
+}
+
+.image-break::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg,rgba(0,0,0,.45),transparent 70%);
+}
+
+.image-break-content {
+  position: absolute;
+  z-index: 2;
+  left: 8%;
+  bottom: 75px;
+  color: white;
+  max-width: 800px;
+}
+
+.image-break-content h2 {
+  font-family: var(--serif);
+  font-size: clamp(50px, 8vw, 100px);
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.image-break-content p {
+  font-size: 11px;
+  margin-top: 20px;
+  letter-spacing: 2px;
+}
+
+/* IMPACT */
+
+.impact { padding: 150px 0; }
+
+.impact-heading {
+  text-align: center;
+  max-width: 800px;
+  margin: auto;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin-top: 75px;
+}
+
+.impact-item {
+  text-align: center;
+  padding: 35px 10px;
+  border-right: 1px solid var(--line);
+}
+
+.impact-item:last-child { border: 0; }
+
+.impact-item strong {
+  font-family: var(--serif);
+  font-size: 55px;
+  font-weight: 400;
+}
+
+.impact-item p {
+  font-size: 10px;
+  color: var(--gray);
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+/* CTA */
+
+.final-cta {
+  padding: 160px 6%;
+  text-align: center;
+  background: #f6f8f4;
+}
+
+.final-cta h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(60px, 10vw, 125px);
+  line-height: 1.05;
+}
+
+.final-cta h2 em { color: #90998a; }
+
+.final-cta p {
+  margin: 25px auto 35px;
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 2;
+  max-width: 430px;
+}
+
+.dark-button {
+  display: inline-flex;
+  padding: 17px 28px;
+  background: var(--black);
+  color: white;
+  border-radius: 40px;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.dark-button:hover {
+  background: var(--green);
+  transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 65px 6% 30px;
+  background: white;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  padding-bottom: 55px;
+}
+
+.footer-brand h2 {
+  font-size: 23px;
+  letter-spacing: 4px;
+}
+
+.footer-brand p {
+  margin-top: 15px;
+  color: var(--gray);
+  font-size: 11px;
+  line-height: 1.8;
+  max-width: 250px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 80px;
+}
+
+.footer-column h4 {
+  font-size: 10px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.footer-column a {
+  display: block;
+  font-size: 11px;
+  color: var(--gray);
+  margin-bottom: 13px;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 23px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--gray);
+  font-size: 10px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: 1s var(--ease);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: 1s var(--ease);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.delay-1 { transition-delay: .15s; }
+.delay-2 { transition-delay: .3s; }
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .menu-toggle { display: block; }
+
+  .nav-cta { padding: 11px 15px; }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .story-visual {
+    position: relative;
+    top: auto;
+    height: 470px;
+  }
+
+  .story-item { min-height: auto; padding-bottom: 50px; }
+
+  .challenge-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  .challenge-image { height: 450px; }
+
+  .ecosystem-grid { grid-template-columns: repeat(2,1fr); }
+
+  .features-header { grid-template-columns: 1fr; gap: 25px; }
+
+  .feature-row {
+    grid-template-columns: 35px 1fr;
+    gap: 15px;
+  }
+
+  .feature-row p { grid-column: 2; }
+
+  .impact-grid { grid-template-columns: repeat(2,1fr); }
+
+  .impact-item:nth-child(2) { border-right: 0; }
+
+  .footer-main { flex-direction: column; }
+
+  .footer-links { gap: 45px; }
+}
+
+@media(max-width: 520px) {
+  .hero { padding: 145px 6% 50px; }
+  .hero h1 { font-size: 65px; letter-spacing: -3px; }
+  .hero-meta { gap: 15px; }
+  .hero-bottom { gap: 25px; }
+  .scroll-hint { display: none; }
+  .hero-visual { height: 65vh; min-height: 400px; }
+  .hero-caption { font-size: 8px; }
+  .container { width: 88%; }
+  .intro, .solution, .features, .impact { padding: 100px 0; }
+  .story-section { padding: 80px 0; }
+  .story-visual { height: 360px; }
+  .challenge { padding: 100px 0; }
+  .challenge-image { height: 350px; }
+  .solution-image { height: 470px; }
+  .ecosystem { padding: 100px 0; }
+  .ecosystem-grid { grid-template-columns: 1fr; }
+  .ecosystem-card img { height: 320px; }
+  .ecosystem-header { display: block; }
+  .impact-item strong { font-size: 40px; }
+  .final-cta { padding: 110px 6%; }
+  .footer-links { gap: 30px; }
+  .footer-bottom { gap: 15px; flex-wrap: wrap; }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+
+  <a href="#" class="logo">ACADEMIA<span>.</span></a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#story">Our Philosophy</a></li>
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#features">Platform</a></li>
+    <li><a href="#impact">Our Impact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Discover the Platform ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+  <div class="hero-meta eyebrow">
+    <span>THE FUTURE OF EDUCATION</span>
+    <span>01 — A NEW PERSPECTIVE</span>
+  </div>
+
+  <h1 class="reveal">
+    Education<br>
+    deserves a<br>
+    <em>better story.</em>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="reveal delay-1">
+      Behind every great school is a world of people,
+      ideas, possibilities and dreams. We bring
+      them together through one intelligent platform.
+    </p>
+
+    <div class="scroll-hint">
+      Discover the experience
+      <span class="scroll-line"></span>
+    </div>
+  </div>
+
+</header>
+
+<!-- HERO IMAGE -->
+<section class="hero-visual">
+
+  <img
+    class="parallax"
+    src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=2000&q=90"
+    alt="Bright modern school learning environment"
+  >
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-caption">
+    <span>LEARNING BEGINS WITH POSSIBILITY</span>
+    <span>ACADEMIA / 2026</span>
+  </div>
+
+</section>
+
+<!-- INTRO -->
+<section class="container intro">
+
+  <div class="section-number reveal-left">
+    01 / OUR BELIEF
+  </div>
+
+  <div class="intro-content reveal">
+    <h2 class="section-heading">
+      A school is not just a place where people learn.
+      It is a place where <em>futures begin.</em>
+    </h2>
+
+    <p class="body-copy">
+      Every morning, thousands of small moments create
+      something extraordinary. A teacher inspires.
+      A student discovers. A parent hopes.
+      An administrator makes it all possible.
+      Education deserves technology that understands
+      the importance of every one of those moments.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- STORYTELLING -->
+<section class="story-section container" id="story">
+
+  <div class="story-heading reveal">
+    <div>
+      <div class="eyebrow">02 / THE HUMAN STORY</div>
+      <h2>Every day.<br><em>Every possibility.</em></h2>
+    </div>
+
+    <span class="section-number">SCROLL TO EXPLORE ↓</span>
+  </div>
+
+  <div class="story-layout">
+
+    <!-- Sticky image changes according to active story -->
+    <div class="story-visual">
+      <img
+        id="storyImage"
+        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&q=85"
+        alt="Teacher supporting students in a classroom"
+      >
+    </div>
+
+    <!-- STORY CHAPTERS -->
+    <div class="story-content">
+
+      <article class="story-item active"
+        data-image="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&q=85">
+
+        <span class="number">01 — THE TEACHER</span>
+
+        <h3>Inspiration begins with a teacher.</h3>
+
+        <p>
+          Behind every lesson is a person dedicated
+          to making a difference. Give educators the
+          time, clarity and tools to focus on what
+          matters most: teaching.
+        </p>
+
+      </article>
+
+      <article class="story-item"
+        data-image="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1200&q=85">
+
+        <span class="number">02 — THE STUDENT</span>
+
+        <h3>Every student has a different journey.</h3>
+
+        <p>
+          Every learner has a unique ability,
+          individual challenges and extraordinary
+          potential. Better information creates
+          better opportunities to support them.
+        </p>
+
+      </article>
+
+      <article class="story-item"
+        data-image="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=1200&q=85">
+
+        <span class="number">03 — THE PARENT</span>
+
+        <h3>Learning is a partnership.</h3>
+
+        <p>
+          Parents deserve to be part of their
+          children's progress. From attendance
+          to academic results, communication
+          should be simple and meaningful.
+        </p>
+
+      </article>
+
+      <article class="story-item"
+        data-image="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=85">
+
+        <span class="number">04 — THE SCHOOL</span>
+
+        <h3>Great schools move forward together.</h3>
+
+        <p>
+          Administration, academics and daily
+          operations should work as one connected
+          ecosystem. That is how schools create
+          room for growth.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- THE CHALLENGE -->
+<section class="challenge">
+
+  <div class="container challenge-grid">
+
+    <div class="challenge-image reveal-left">
+      <img
+        src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=85"
+        alt="School administrative planning"
+        loading="lazy"
+      >
+    </div>
+
+    <div class="challenge-content reveal-right">
+
+      <div class="eyebrow">03 / THE CHALLENGE</div>
+
+      <h2 class="section-heading">
+        Too much work.<br>
+        Too many systems.<br>
+        <em>Not enough connection.</em>
+      </h2>
+
+      <p class="body-copy">
+        School operations can become fragmented.
+        Records live in different places.
+        Communication gets delayed.
+        Important information becomes difficult
+        to find. The result is time lost on administration
+        instead of education.
+      </p>
+
+      <ul class="challenge-list">
+        <li><span>Disconnected student records</span><span>↗</span></li>
+        <li><span>Manual attendance processes</span><span>↗</span></li>
+        <li><span>Fragmented communication</span><span>↗</span></li>
+        <li><span>Limited academic visibility</span><span>↗</span></li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- THE SOLUTION -->
+<section class="solution container">
+
+  <div class="solution-heading reveal">
+
+    <div class="eyebrow">04 / A DIFFERENT APPROACH</div>
+
+    <h2 class="section-heading">
+      One school.<br>
+      <em>One connected world.</em>
+    </h2>
+
+    <p class="body-copy">
+      Meet a unified school management ecosystem
+      designed to connect people, information
+      and everyday academic operations.
+    </p>
+
+  </div>
+
+  <div class="solution-image reveal">
+
+    <img
+      class="parallax"
+      src="https://images.unsplash.com/photo-1562774053-701939374585?w=1800&q=85"
+      alt="Modern educational campus"
+      loading="lazy"
+    >
+
+    <div class="solution-glass">
+
+      <small>INTRODUCING ACADEMIA</small>
+
+      <h3>Everything connected. Everything clearer.</h3>
+
+      <p>
+        Student records, academics, attendance,
+        communication and school administration
+        working together through one platform.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ECOSYSTEM -->
+<section class="ecosystem" id="ecosystem">
+
+  <div class="container">
+
+    <div class="ecosystem-header reveal">
+
+      <div>
+        <div class="eyebrow">05 / THE ECOSYSTEM</div>
+        <h2 class="section-heading">
+          Built around<br><em>people.</em>
+        </h2>
+      </div>
+
+      <p class="body-copy" style="max-width:320px">
+        Four experiences. One shared vision.
+        Every member of the school community
+        has a place in the story.
+      </p>
+
+    </div>
+
+    <div class="ecosystem-grid">
+
+      <article class="ecosystem-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=85"
+          alt="Teacher working with students"
+          loading="lazy"
+        >
+        <div class="ecosystem-info">
+          <span>01 / EDUCATORS</span>
+          <h3>Teachers</h3>
+          <p>Manage classes, record attendance,
+            evaluate performance and plan lessons.</p>
+        </div>
+      </article>
+
+      <article class="ecosystem-card reveal delay-1">
+        <img
+          src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=700&q=85"
+          alt="Students learning together"
+          loading="lazy"
+        >
+        <div class="ecosystem-info">
+          <span>02 / LEARNERS</span>
+          <h3>Students</h3>
+          <p>Access academic records, results,
+            timetables and learning information.</p>
+        </div>
+      </article>
+
+      <article class="ecosystem-card reveal delay-2">
+        <img
+          src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=700&q=85"
+          alt="Parent and child"
+          loading="lazy"
+        >
+        <div class="ecosystem-info">
+          <span>03 / FAMILIES</span>
+          <h3>Parents</h3>
+          <p>Stay connected with attendance,
+            academic progress and school updates.</p>
+        </div>
+      </article>
+
+      <article class="ecosystem-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=85"
+          alt="School community"
+          loading="lazy"
+        >
+        <div class="ecosystem-info">
+          <span>04 / LEADERSHIP</span>
+          <h3>Administrators</h3>
+          <p>Oversee school operations, staff,
+            financial records and institutional performance.</p>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PLATFORM FEATURES -->
+<section class="features container" id="features">
+
+  <div class="features-header">
+
+    <div class="reveal-left">
+      <div class="eyebrow">06 / THE PLATFORM</div>
+      <h2 class="section-heading">
+        Thoughtful tools.<br>
+        <em>Meaningful work.</em>
+      </h2>
+    </div>
+
+    <p class="body-copy reveal-right">
+      Powerful capabilities should not make
+      everyday work complicated. Each part of
+      Academia is designed to make school
+      management more understandable,
+      organized and connected.
+    </p>
+
+  </div>
+
+  <div>
+
+    <article class="feature-row reveal">
+      <span class="index">01</span>
+      <h3>Student Information</h3>
+      <p>Enrollment, student profiles, guardians,
+        academic history and digital records.</p>
+    </article>
+
+    <article class="feature-row reveal">
+      <span class="index">02</span>
+      <h3>Academic Management</h3>
+      <p>Classes, sections, subjects, lesson
+        schedules and examination management.</p>
+    </article>
+
+    <article class="feature-row reveal">
+      <span class="index">03</span>
+      <h3>Attendance & Tracking</h3>
+      <p>Daily attendance records, absence
+        monitoring and reporting.</p>
+    </article>
+
+    <article class="feature-row reveal">
+      <span class="index">04</span>
+      <h3>Finance & Payments</h3>
+      <p>Fee structures, invoices, payment
+        tracking and financial reporting.</p>
+    </article>
+
+    <article class="feature-row reveal">
+      <span class="index">05</span>
+      <h3>Communication</h3>
+      <p>School announcements, parent
+        communication and notifications.</p>
+    </article>
+
+    <article class="feature-row reveal">
+      <span class="index">06</span>
+      <h3>Analytics & Insights</h3>
+      <p>Understand enrollment, attendance,
+        academic performance and school trends.</p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- CINEMATIC IMAGE BREAK -->
+<section class="image-break">
+
+  <img
+    class="parallax"
+    src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1800&q=90"
+    alt="Students learning in a bright classroom"
+    loading="lazy"
+  >
+
+  <div class="image-break-content reveal">
+    <div class="eyebrow" style="color:#ddd">
+      THE PURPOSE BEHIND THE TECHNOLOGY
+    </div>
+
+    <h2>
+      Less time managing.<br>
+      More time inspiring.
+    </h2>
+
+    <p>TECHNOLOGY SHOULD SERVE EDUCATION.</p>
+  </div>
+
+</section>
+
+<!-- IMPACT -->
+<section class="impact container" id="impact">
+
+  <div class="impact-heading reveal">
+
+    <div class="eyebrow">07 / THE BIGGER PICTURE</div>
+
+    <h2 class="section-heading">
+      A better foundation<br>
+      for <em>what comes next.</em>
+    </h2>
+
+    <p class="body-copy" style="margin:25px auto 0;max-width:450px">
+      The goal is not to add more technology
+      to education. It is to make the work of
+      education more meaningful.
+    </p>
+
+  </div>
+
+  <div class="impact-grid">
+
+    <div class="impact-item reveal">
+      <strong data-count="4">0</strong>
+      <p>CONNECTED USER EXPERIENCES</p>
+    </div>
+
+    <div class="impact-item reveal delay-1">
+      <strong data-count="6">0</strong>
+      <p>CORE PLATFORM MODULES</p>
+    </div>
+
+    <div class="impact-item reveal delay-2">
+      <strong>24/7</strong>
+      <p>ACCESS TO INFORMATION</p>
+    </div>
+
+    <div class="impact-item reveal">
+      <strong>∞</strong>
+      <p>POSSIBILITIES TO GROW</p>
+    </div>
+
+  </div>
+
+  <p class="eyebrow" style="text-align:center;margin-top:35px">
+    PRODUCT CAPABILITIES — NOT CUSTOMER OR PERFORMANCE STATISTICS
+  </p>
+
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+
+  <div class="eyebrow reveal">
+    08 / YOUR NEXT CHAPTER
+  </div>
+
+  <h2 class="reveal">
+    The future of<br>
+    education is <em>connected.</em>
+  </h2>
+
+  <p class="reveal">
+    Bring your school community together.
+    Discover a more thoughtful way to manage
+    the everyday experience of education.
+  </p>
+
+  <a href="mailto:hello@example.com" class="dark-button reveal">
+    Discover Academia ↗
+  </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="footer-main">
+
+    <div class="footer-brand">
+      <h2>ACADEMIA.</h2>
+      <p>
+        Creating more connected experiences
+        for schools, educators, learners
+        and families.
+      </p>
+    </div>
+
+    <div class="footer-links">
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="#story">Our Philosophy</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#features">Platform</a>
+        <a href="#impact">Our Impact</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>PLATFORM</h4>
+        <a href="#features">Academics</a>
+        <a href="#features">Attendance</a>
+        <a href="#features">Finance</a>
+        <a href="#features">Analytics</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>CONNECT</h4>
+        <a href="#contact">Contact</a>
+        <a href="#contact">Get Started</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 ACADEMIA. ALL RIGHTS RESERVED.</span>
+    <span>DESIGNED WITH PURPOSE.</span>
+  </div>
+
+</footer>
+
+<script>
+
+/* =====================================
+   1. SELECTORS
+===================================== */
+
+const $ = (selector, parent = document) =>
+  parent.querySelector(selector);
+
+const $$ = (selector, parent = document) =>
+  [...parent.querySelectorAll(selector)];
+
+
+/* =====================================
+   2. SCROLL PROGRESS
+===================================== */
+
+const progress = $('#progress');
+const nav = $('#nav');
+
+let ticking = false;
+
+function updateScroll() {
+  const maxScroll =
+    document.documentElement.scrollHeight - innerHeight;
+
+  const percentage = maxScroll > 0
+    ? (scrollY / maxScroll) * 100
+    : 0;
+
+  progress.style.width = percentage + '%';
+
+  nav.classList.toggle('scrolled', scrollY > 40);
+
+  updateParallax();
+
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(updateScroll);
+    ticking = true;
+  }
+}, { passive: true });
+
+
+/* =====================================
+   3. REVEAL ANIMATIONS
+===================================== */
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  },
+  {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
+  }
+);
+
+$$('.reveal, .reveal-left, .reveal-right')
+  .forEach(el => revealObserver.observe(el));
+
+
+/* =====================================
+   4. PARALLAX MOTION
+===================================== */
+
+const parallaxImages = $$('.parallax');
+
+function updateParallax() {
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  parallaxImages.forEach(img => {
+
+    const rect = img.parentElement.getBoundingClientRect();
+
+    if (rect.bottom < 0 || rect.top > innerHeight) return;
+
+    const progress =
+      (innerHeight - rect.top) /
+      (innerHeight + rect.height);
+
+    const movement = (progress - .5) * 65;
+
+    img.style.transform =
+      `scale(1.13) translateY(${movement}px)`;
+
+  });
+
+}
+
+updateScroll();
+
+
+/* =====================================
+   5. STORY IMAGE TRANSITIONS
+===================================== */
+
+const storyItems = $$('.story-item');
+const storyImage = $('#storyImage');
+
+let currentStory = '';
+
+const storyObserver = new IntersectionObserver(
+  entries => {
+
+    entries.forEach(entry => {
+
+      if (!entry.isIntersecting) return;
+
+      const item = entry.target;
+      const image = item.dataset.image;
+
+      storyItems.forEach(story =>
+        story.classList.remove('active')
+      );
+
+      item.classList.add('active');
+
+      if (image && image !== currentStory) {
+
+        currentStory = image;
+
+        const nextImage = new Image();
+
+        nextImage.onload = () => {
+
+          storyImage.style.opacity = '0';
+
+          setTimeout(() => {
+            storyImage.src = image;
+            storyImage.style.opacity = '1';
+          }, 300);
+
+        };
+
+        nextImage.src = image;
+
+      }
+
+    });
+
+  },
+  {
+    threshold: 0.55
+  }
+);
+
+storyItems.forEach(item =>
+  storyObserver.observe(item)
+);
+
+storyImage.style.transition = 'opacity .4s ease';
+
+
+/* =====================================
+   6. COUNTER ANIMATION
+===================================== */
+
+const counterObserver = new IntersectionObserver(
+  entries => {
+
+    entries.forEach(entry => {
+
+      if (!entry.isIntersecting) return;
+
+      const element = entry.target;
+      const target = Number(element.dataset.count);
+
+      let start = 0;
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function animate(time) {
+
+        const progress = Math.min(
+          (time - startTime) / duration,
+          1
+        );
+
+        const eased = 1 - Math.pow(1 - progress, 4);
+
+        element.textContent = Math.round(
+          start + (target - start) * eased
+        );
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        }
+
+      }
+
+      requestAnimationFrame(animate);
+
+      counterObserver.unobserve(element);
+
+    });
+
+  },
+  { threshold: .7 }
+);
+
+$$('[data-count]').forEach(el =>
+  counterObserver.observe(el)
+);
+
+
+/* =====================================
+   7. MOBILE NAVIGATION
+===================================== */
+
+const menuToggle = $('#menuToggle');
+const navLinks = $('#navLinks');
+
+menuToggle.addEventListener('click', () => {
+
+  const open = navLinks.classList.toggle('open');
+
+  document.body.classList.toggle('menu-open', open);
+
+  menuToggle.textContent = open ? '✕' : '☰';
+
+});
+
+$$('#navLinks a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    navLinks.classList.remove('open');
+    document.body.classList.remove('menu-open');
+    menuToggle.textContent = '☰';
+
+  });
+
+});
+
+
+/* =====================================
+   8. IMAGE LOAD FALLBACK
+===================================== */
+
+$$('img').forEach(img => {
+
+  img.addEventListener('error', () => {
+
+    img.style.background = '#e9ece6';
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
